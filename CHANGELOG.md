@@ -10,6 +10,7 @@
   * **Markus Schade**
      * aptly-mirror-update: fail with the error message of the aptly API instead of a `KeyError`
      * aptly-mirror-update: delete a leftover `-old` snapshot before renaming, so an interrupted run does not make the mirror fail on that weekday from then on
+     * aptly-mirror-update: force the deletion of a leftover `-old` snapshot, as a leftover of a child mirror can still be the source of a merged snapshot
 
 # Patch Release v1.1.2 (2026-01-28)
   * **Johannes Starosta**

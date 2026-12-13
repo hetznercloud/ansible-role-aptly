@@ -147,12 +147,15 @@ class Snapshot:
         if async_run and wait:
             self.client.wait_for_task(create_snapshot_task["ID"])
 
-    def delete(self, async_run: bool = True, wait: bool = True):
-        print(f"Delete snapshot {self.snapshot}")
+    def delete(self, force: bool = False, async_run: bool = True, wait: bool = True):
+        print(f"Delete snapshot {self.snapshot}{' (forced)' if force else ''}")
+        params = {"_async": async_run}
+        if force:
+            params["force"] = 1
         delete_snapshot_task = self.client.delete(
             endpoint=f"/snapshots/{self.snapshot}",
             headers={},
-            params={"_async": async_run},
+            params=params,
         )
         if async_run and wait:
             self.client.wait_for_task(delete_snapshot_task["ID"])
@@ -160,7 +163,9 @@ class Snapshot:
     def rename(self, new_name, async_run: bool = True, wait: bool = True):
         stale_snapshot = Snapshot(self.client, new_name)
         if stale_snapshot.check_if_exists():
-            stale_snapshot.delete(async_run=async_run, wait=wait)
+            # A leftover of a child mirror can still be the source of an old merged
+            # snapshot. force only skips that check, published snapshots stay protected.
+            stale_snapshot.delete(force=True, async_run=async_run, wait=wait)
         print(f"Rename Snapshot {self.snapshot} to {new_name}")
         rename_snapshot_task = self.client.put(
             endpoint=f"/snapshots/{self.snapshot}",
