@@ -158,6 +158,9 @@ class Snapshot:
             self.client.wait_for_task(delete_snapshot_task["ID"])
 
     def rename(self, new_name, async_run: bool = True, wait: bool = True):
+        stale_snapshot = Snapshot(self.client, new_name)
+        if stale_snapshot.check_if_exists():
+            stale_snapshot.delete(async_run=async_run, wait=wait)
         print(f"Rename Snapshot {self.snapshot} to {new_name}")
         rename_snapshot_task = self.client.put(
             endpoint=f"/snapshots/{self.snapshot}",
