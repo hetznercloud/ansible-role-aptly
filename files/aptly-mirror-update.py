@@ -52,29 +52,42 @@ class AptlyClient:
         self.api_url = api_url
         self.headers = {"Content-Type": "application/json"}
 
+    @staticmethod
+    def _json(response):
+        if not response.ok:
+            raise RuntimeError(
+                f"{response.request.method} {response.url} failed with "
+                f"{response.status_code}: {response.text}"
+            )
+        return response.json()
+
     def get(self, endpoint, params: dict = {}, headers: dict = None):
         headers = self.headers if headers is None else headers
-        return requests.get(
-            self.api_url + endpoint, params=params, headers=headers
-        ).json()
+        return self._json(
+            requests.get(self.api_url + endpoint, params=params, headers=headers)
+        )
 
     def post(self, endpoint, payload="", params: dict = {}, headers: dict = None):
         headers = self.headers if headers is None else headers
-        return requests.post(
-            self.api_url + endpoint, params=params, data=payload, headers=headers
-        ).json()
+        return self._json(
+            requests.post(
+                self.api_url + endpoint, params=params, data=payload, headers=headers
+            )
+        )
 
     def delete(self, endpoint, params: dict = {}, headers: dict = None):
         headers = self.headers if headers is None else headers
-        return requests.delete(
-            self.api_url + endpoint, params=params, headers=headers
-        ).json()
+        return self._json(
+            requests.delete(self.api_url + endpoint, params=params, headers=headers)
+        )
 
     def put(self, endpoint, payload="", params: dict = {}, headers: dict = None):
         headers = self.headers if headers is None else headers
-        return requests.put(
-            self.api_url + endpoint, params=params, data=payload, headers=headers
-        ).json()
+        return self._json(
+            requests.put(
+                self.api_url + endpoint, params=params, data=payload, headers=headers
+            )
+        )
 
     def get_task_state(self, task_id):
         return TaskState(self.get(f"/tasks/{task_id}")["State"])

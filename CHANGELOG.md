@@ -7,6 +7,8 @@
 
        Aptly seems to have issues determining the architecture if all packages
        are `all`. We can now specify the architectures.
+  * **Markus Schade**
+     * aptly-mirror-update: fail with the error message of the aptly API instead of a `KeyError`
 
 # Patch Release v1.1.2 (2026-01-28)
   * **Johannes Starosta**
