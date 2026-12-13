@@ -61,7 +61,7 @@ provisioner:
             distribution: focal
             state: present
             publish_prefix: aptly
-            origin: its.your-fault.de
+            origin: example.org
             no_block_mirror_task: false
             childrens:
               - name: stable
