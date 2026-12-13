@@ -67,6 +67,13 @@ class AptlyClient:
             requests.get(self.api_url + endpoint, params=params, headers=headers)
         )
 
+    def get_if_exists(self, endpoint, params: dict = {}, headers: dict = None):
+        headers = self.headers if headers is None else headers
+        response = requests.get(self.api_url + endpoint, params=params, headers=headers)
+        if response.status_code == 404:
+            return None
+        return self._json(response)
+
     def post(self, endpoint, payload="", params: dict = {}, headers: dict = None):
         headers = self.headers if headers is None else headers
         return self._json(
@@ -128,14 +135,9 @@ class Snapshot:
         self.snapshot = snapshot
 
     def check_if_exists(self):
-        try:
-            return next(
-                item
-                for item in self.client.get("/snapshots")
-                if item.get("Name") == self.snapshot
-            )
-        except StopIteration:
-            return False
+        # Ask for this snapshot only, listing all snapshots fails with "key not found"
+        # while another mirror update deletes a snapshot.
+        return self.client.get_if_exists(f"/snapshots/{self.snapshot}") or False
 
     def create_from_mirror(self, mirror, async_run: bool = True, wait: bool = True):
         print(f"Create snapshot {self.snapshot} from mirror {mirror}")
@@ -336,14 +338,7 @@ def mirror_update_and_snapshot(client, mirror_name, current_day, async_run: bool
 
     snapshot_name = f"{mirror_name}-{current_day}"
     snapshot = Snapshot(client, snapshot_name)
-    if next(
-        (
-            item
-            for item in client.get(endpoint="/snapshots", headers={})
-            if item.get("Name") == snapshot_name
-        ),
-        None,
-    ):
+    if snapshot.check_if_exists():
         snapshot.rename(new_name=f"{snapshot_name}-old")
         snapshot.create_from_mirror(mirror=mirror_name, async_run=async_run)
     else:
