@@ -1,5 +1,4 @@
 # For the next release
-
   * **Johannes Starosta**
      * Reuse variables instead reloading values from configuration in publish_mirror function in aptly-mirror-update.py
   * **Jonas Keidel**
@@ -12,6 +11,7 @@
      * aptly-mirror-update: delete a leftover `-old` snapshot before renaming, so an interrupted run does not make the mirror fail on that weekday from then on
      * aptly-mirror-update: force the deletion of a leftover `-old` snapshot, as a leftover of a child mirror can still be the source of a merged snapshot
      * aptly-mirror-update: look up a single snapshot instead of listing all snapshots, which fails while another mirror update deletes a snapshot
+     * install: add the aptly repository as deb822 `/etc/apt/sources.list.d/aptly.sources` and remove the old `aptly.list`, requires ansible-core 2.15
 
 # Patch Release v1.1.2 (2026-01-28)
   * **Johannes Starosta**
