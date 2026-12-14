@@ -73,7 +73,7 @@
           register: reg_aptly_mirror_config_update
           retries: 100
           delay: 10
-          until: "'mirror is locked by' not in reg_aptly_mirror_config_update and reg_aptly_mirror_config_update.rc == 0"
+          until: "'mirror is locked by' not in reg_aptly_mirror_config_update.stderr"
           when: "'already exists' in reg_aptly_mirror_exist.stderr"
 
     - name: Ensure children mirror config is latest
