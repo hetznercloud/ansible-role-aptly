@@ -17,9 +17,12 @@
         mode: "0644"
 
     - name: Ensure test aptly repository is present
-      ansible.builtin.apt_repository:
-        repo: "deb http://localhost:8080/aptly focal main"
-        filename: aptly_local
+      ansible.builtin.deb822_repository:
+        name: aptly_local
+        types: deb
+        uris: "http://localhost:8080/aptly"
+        suites: focal
+        components: main
         state: present
 
     - name: Update apt cache

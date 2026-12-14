@@ -82,9 +82,12 @@
         mode: "0644"
 
     - name: Ensure test aptly repository is present
-      ansible.builtin.apt_repository:
-        repo: "deb http://localhost:8080 jammy main experimental"
-        filename: aptly_local
+      ansible.builtin.deb822_repository:
+        name: aptly_local
+        types: deb
+        uris: "http://localhost:8080"
+        suites: jammy
+        components: [ main, experimental ]
         state: present
 
     - name: Update apt cache
@@ -105,9 +108,12 @@
         success_msg: "hc-utils is available from local aptly in apt policy"
 
     - name: Ensure test aptly repository is present
-      ansible.builtin.apt_repository:
-        repo: "deb http://localhost:8080/aptly nightly main"
-        filename: aptly_local_experimental
+      ansible.builtin.deb822_repository:
+        name: aptly_local_experimental
+        types: deb
+        uris: "http://localhost:8080/aptly"
+        suites: nightly
+        components: main
         state: present
 
     - name: Update apt cache
