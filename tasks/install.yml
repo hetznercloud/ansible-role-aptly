@@ -27,7 +27,7 @@
         name: aptly
         types: deb
         uris: "http://repo.aptly.info/{{ aptly__repo }}"
-        suites: "{{ ansible_distribution_release | lower }}"
+        suites: "{{ ansible_facts['distribution_release'] | lower }}"
         components: main
         signed_by: /etc/apt/keyrings/aptly.asc
         state: present
