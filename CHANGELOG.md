@@ -12,6 +12,10 @@
      * aptly-mirror-update: force the deletion of a leftover `-old` snapshot, as a leftover of a child mirror can still be the source of a merged snapshot
      * aptly-mirror-update: look up a single snapshot instead of listing all snapshots, which fails while another mirror update deletes a snapshot
      * install: add the aptly repository as deb822 `/etc/apt/sources.list.d/aptly.sources` and remove the old `aptly.list`, requires ansible-core 2.15
+     * install: read the distribution release from `ansible_facts`, as ansible-core 2.24 no longer injects facts as top-level variables
+     * install: install `python3-requests` and `python3-yaml`, which the mirror update script needs
+     * mirror: retry `aptly mirror edit` only while the mirror is locked, so other errors fail at once instead of after 100 retries
+     * meta: add Ubuntu noble and Debian trixie to the platforms
 
 # Patch Release v1.1.2 (2026-01-28)
   * **Johannes Starosta**
