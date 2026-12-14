@@ -17,11 +17,27 @@
         mode: '0644'
         force: true
 
-    - name: Ensure aptly repository is present
-      ansible.builtin.apt_repository:
-        repo: "deb [signed-by=/etc/apt/keyrings/aptly.asc] http://repo.aptly.info/{{ aptly__repo }} {{ ansible_distribution_release | lower }} main"
-        filename: aptly
+    - name: Ensure python3-debian is present for deb822_repository
+      ansible.builtin.apt:
+        name: python3-debian
         state: present
+
+    - name: Ensure aptly repository is present
+      ansible.builtin.deb822_repository:
+        name: aptly
+        types: deb
+        uris: "http://repo.aptly.info/{{ aptly__repo }}"
+        suites: "{{ ansible_distribution_release | lower }}"
+        components: main
+        signed_by: /etc/apt/keyrings/aptly.asc
+        state: present
+      notify:
+        - Refresh apt cache
+
+    - name: Ensure legacy aptly repository list is absent
+      ansible.builtin.file:
+        path: /etc/apt/sources.list.d/aptly.list
+        state: absent
       notify:
         - Refresh apt cache
 
