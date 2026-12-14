@@ -74,7 +74,7 @@ aptly__mirrors:
     publish_prefix: ddebs
     no_block_mirror_task: true
     label: test
-    origin: asdf.movie
+    origin: example.org
     distribution: jammy # this needs to be set, no matter if childrens exist or not
     childrens: # Either set it with childrens or not
       - name: main
@@ -96,13 +96,13 @@ aptly__mirrors:
         with_sources: true
         with_installer: false
         with_udebs: false
-  - name: ceph-quincy-focal
-    publish_prefix: ceph-quincy
+  - name: ceph-tentacle-noble
+    publish_prefix: ceph-tentacle
     no_block_mirror_task: true
-    distribution: focal
+    distribution: noble
     archive_url: https://download.ceph.com
     label: test
-    origin: asdf.movie
+    origin: example.org
     state: present
     components:
       - main

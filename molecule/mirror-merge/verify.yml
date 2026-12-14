@@ -21,7 +21,7 @@
         name: aptly_local
         types: deb
         uris: "http://localhost:8080/aptly"
-        suites: focal
+        suites: noble
         components: main
         state: present
 
@@ -39,7 +39,7 @@
     - name: Assert that aptly is visible in apt policy
       ansible.builtin.assert:
         that:
-          - "'http://localhost:8080/aptly focal/main amd64 Packages' in reg_apt_policy_aptly.stdout"
+          - "'http://localhost:8080/aptly noble/main amd64 Packages' in reg_apt_policy_aptly.stdout"
         success_msg: "aptly is available from local aptly in apt policy"
 
     - name: Slurp mirror env file
@@ -51,7 +51,7 @@
       ansible.builtin.assert:
         that:
           - "\"mirror_childrens:\" in mirrorfile.content | b64decode"
-          - "\"mirror_distribution: 'focal'\" in mirrorfile.content | b64decode"
+          - "\"mirror_distribution: 'noble'\" in mirrorfile.content | b64decode"
           - "\"mirror_prefix: 'aptly'\" in mirrorfile.content | b64decode"
           - "\"mirror_origin: 'example.org'\" in mirrorfile.content | b64decode"
         success_msg: "mirror environment variables are set correctly"
@@ -96,7 +96,7 @@
       vars:
         aptly__mirrors:
           - name: aptly
-            distribution: focal
+            distribution: noble
             state: present
             publish_prefix: aptly
             origin: example.org
@@ -139,7 +139,7 @@
       vars:
         aptly__mirrors:
           - name: aptly
-            distribution: focal
+            distribution: noble
             state: absent
             publish_prefix: aptly
             origin: example.org
@@ -174,4 +174,4 @@
     - name: Assert that publish is absent
       ansible.builtin.assert:
         that:
-          - "'focal' not in reg_publish_list.stdout"
+          - "'noble' not in reg_publish_list.stdout"

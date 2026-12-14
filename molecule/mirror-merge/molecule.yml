@@ -58,7 +58,7 @@ provisioner:
 
         aptly__mirrors:
           - name: aptly
-            distribution: focal
+            distribution: noble
             state: present
             publish_prefix: aptly
             origin: example.org
