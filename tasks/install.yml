@@ -53,4 +53,6 @@
       - gnupg2
       - zstd
       - curl
+      - python3-requests
+      - python3-yaml
     state: present
