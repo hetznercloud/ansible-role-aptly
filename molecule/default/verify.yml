@@ -137,7 +137,7 @@
         that:
           - "\"mirror_distribution: 'squeeze'\" in reg_mirrorfile.content | b64decode"
           - "\"mirror_prefix: 'aptly'\" in reg_mirrorfile.content | b64decode"
-          - "\"mirror_origin: 'its.your-fault.de'\" in reg_mirrorfile.content | b64decode"
+          - "\"mirror_origin: 'example.org'\" in reg_mirrorfile.content | b64decode"
         success_msg: "mirror environment variables are set correctly"
 
     - name: Import role to check if removal works

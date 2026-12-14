@@ -7,6 +7,11 @@
 
        Aptly seems to have issues determining the architecture if all packages
        are `all`. We can now specify the architectures.
+  * **Markus Schade**
+     * aptly-mirror-update: fail with the error message of the aptly API instead of a `KeyError`
+     * aptly-mirror-update: delete a leftover `-old` snapshot before renaming, so an interrupted run does not make the mirror fail on that weekday from then on
+     * aptly-mirror-update: force the deletion of a leftover `-old` snapshot, as a leftover of a child mirror can still be the source of a merged snapshot
+     * aptly-mirror-update: look up a single snapshot instead of listing all snapshots, which fails while another mirror update deletes a snapshot
 
 # Patch Release v1.1.2 (2026-01-28)
   * **Johannes Starosta**

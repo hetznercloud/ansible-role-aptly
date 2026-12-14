@@ -50,8 +50,42 @@
           - "\"mirror_childrens:\" in mirrorfile.content | b64decode"
           - "\"mirror_distribution: 'focal'\" in mirrorfile.content | b64decode"
           - "\"mirror_prefix: 'aptly'\" in mirrorfile.content | b64decode"
-          - "\"mirror_origin: 'its.your-fault.de'\" in mirrorfile.content | b64decode"
+          - "\"mirror_origin: 'example.org'\" in mirrorfile.content | b64decode"
         success_msg: "mirror environment variables are set correctly"
+
+    - name: Get the weekday suffix the update script uses
+      ansible.builtin.command: python3 -c 'import datetime; print(f"day{datetime.datetime.today().weekday()}")'
+      register: reg_day
+      changed_when: false
+
+    - name: Simulate an interrupted run, the child snapshot is renamed and recreated
+      ansible.builtin.shell: |
+        aptly snapshot rename aptly-stable-{{ reg_day.stdout }} aptly-stable-{{ reg_day.stdout }}-old
+        aptly snapshot create aptly-stable-{{ reg_day.stdout }} from mirror aptly-stable
+      args:
+        executable: /bin/bash
+      become: true
+      become_user: aptly
+      changed_when: true
+
+    - name: Run the mirror update with the leftover snapshot
+      ansible.builtin.systemd:
+        name: aptly-mirror@aptly.service
+        state: started
+
+    - name: Get snapshots after the mirror update
+      ansible.builtin.command: aptly snapshot list -raw
+      become: true
+      become_user: aptly
+      register: reg_snapshot_list_leftover
+      changed_when: false
+
+    - name: Assert that the leftover snapshot was replaced
+      ansible.builtin.assert:
+        that:
+          - "'aptly-' ~ reg_day.stdout in reg_snapshot_list_leftover.stdout_lines"
+          - "reg_snapshot_list_leftover.stdout_lines | select('search', '-old$') | list | length == 0"
+        success_msg: "the mirror update removed the leftover -old snapshot"
 
     - name: Import role
       ansible.builtin.import_role:
@@ -62,7 +96,7 @@
             distribution: focal
             state: present
             publish_prefix: aptly
-            origin: its.your-fault.de
+            origin: example.org
             no_block_mirror_task: false
             childrens:
               - name: stable
@@ -105,7 +139,7 @@
             distribution: focal
             state: absent
             publish_prefix: aptly
-            origin: its.your-fault.de
+            origin: example.org
             no_block_mirror_task: false
             childrens:
               - name: stable
