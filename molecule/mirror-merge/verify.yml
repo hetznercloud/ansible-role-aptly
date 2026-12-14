@@ -92,7 +92,7 @@
 
     - name: Import role
       ansible.builtin.import_role:
-        name: ansible-role-aptly
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"
       vars:
         aptly__mirrors:
           - name: aptly
@@ -135,7 +135,7 @@
 
     - name: Import role
       ansible.builtin.import_role:
-        name: ansible-role-aptly
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"
       vars:
         aptly__mirrors:
           - name: aptly

@@ -148,7 +148,7 @@
 
     - name: Import role to check if removal works
       ansible.builtin.import_role:
-        name: ansible-role-aptly
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"
       vars:
         aptly__repositories:
           - name: jammy
