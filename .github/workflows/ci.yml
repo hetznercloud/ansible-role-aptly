@@ -29,7 +29,7 @@ jobs:
     name: Molecule
     strategy:
       matrix:
-        job: [default, mirror-merge]
+        job: [ default, mirror-merge ]
 
     permissions:
       # Required for hetznercloud/tps-action
@@ -46,7 +46,7 @@ jobs:
           python-version: "3.x"
 
       - name: Install ansible and molecule
-        run: pip3 install ansible jmespath 'molecule>=6.0,<7.0' 'molecule-hetznercloud>=2.0,<3.0'
+        run: pip3 install ansible jmespath 'molecule>=26.0,<27.0' 'molecule-hetznercloud>=2.0,<3.0'
 
       - uses: hetznercloud/tps-action@main
         with:
@@ -56,5 +56,6 @@ jobs:
         run: |
           molecule test -s ${{ matrix.job }}
         env:
+          ANSIBLE_ROLES_PATH: ${{ github.workspace }}/..
           PY_COLORS: "1"
           ANSIBLE_FORCE_COLOR: "1"
