@@ -58,7 +58,7 @@
     src: aptly-api.service.j2
     dest: /etc/systemd/system/aptly-api.service
     mode: "0644"
-  when: aptly__api_enable
+  when: aptly__api_enable | bool
   notify:
     - Reload systemd
     - Enable aptly-api

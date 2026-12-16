@@ -2,7 +2,7 @@
 - name: Add aptly repository
   tags: [ install ]
   when:
-    - aptly__add_repo
+    - aptly__add_repo | bool
   block:
     - name: Run setup to fetch distribution_release facts
       ansible.builtin.setup:
