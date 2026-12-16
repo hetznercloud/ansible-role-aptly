@@ -16,6 +16,7 @@
      * install: install `python3-requests` and `python3-yaml`, which the mirror update script needs
      * mirror: retry `aptly mirror edit` only while the mirror is locked, so other errors fail at once instead of after 100 retries
      * meta: add Ubuntu noble and Debian trixie to the platforms
+     * ci: run the molecule tests with molecule 26 and ansible-core 2.22
 
 # Patch Release v1.1.2 (2026-01-28)
   * **Johannes Starosta**
