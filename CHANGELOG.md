@@ -1,3 +1,7 @@
+# For the next release
+  * **Markus Schade**
+     * cast `aptly__api_enable` and `aptly__add_repo` to bool, as ansible-core 2.19+ fails on the string from e.g. `-e aptly__api_enable=true`
+
 # Minor release v1.2.0 (2026-12-16)
   * **Johannes Starosta**
      * Reuse variables instead reloading values from configuration in publish_mirror function in aptly-mirror-update.py
